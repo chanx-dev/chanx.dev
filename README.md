@@ -6,6 +6,7 @@ chanx implementation's docs.
 - [chanx](https://github.com/chanx-dev/chanx) (Python): [python.chanx.dev](https://python.chanx.dev)
 - [chanx-js](https://github.com/chanx-dev/chanx-js) (TypeScript): [js.chanx.dev](https://js.chanx.dev)
 - [chanx-go](https://github.com/chanx-dev/chanx-go) (Go): [go.chanx.dev](https://go.chanx.dev)
+- [chanx-rs](https://github.com/chanx-dev/chanx-rs) (Rust): [rs.chanx.dev](https://rs.chanx.dev)
 - [chanx-kit](https://github.com/chanx-dev/chanx-kit): [kit.chanx.dev](https://kit.chanx.dev)
 
 `errors/` holds one page per problem type a chanx server sends in error frames:

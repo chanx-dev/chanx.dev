@@ -131,7 +131,7 @@ def tile_svg(bg=NAVY, fg=WHITE, dot=SKY, radius=56, fill=0.84, title="chanx"):
 
 
 if __name__ == "__main__":
-    from common import save
+    from common import save, social_card
     for word, name in ((True, "chanx-wordmark"), (False, "cx-symbol")):
         save("chanx", f"{name}.svg", svg(word, "outline", NAVY, dot_color=SKY))
         save("chanx", f"{name}-dark.svg", svg(word, "outline", WHITE, dot_color=SKY))
@@ -139,3 +139,6 @@ if __name__ == "__main__":
             save("chanx", f"{name}-{variant}.svg", svg(word, "outline", colour))
     save("chanx", "cx-app-icon.svg", tile_svg())
     save("chanx", "maskable.svg", tile_svg(radius=0, fill=0.6))
+    # The card of chanx.dev itself; the Python project keeps its own.
+    social_card("chanx", svg(True, "outline", WHITE, dot_color=SKY), "Typed WebSockets, one protocol.",
+                "Python · TypeScript · Go · Rust")

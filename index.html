@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>chanx: typed WebSockets in Python, TypeScript and Go</title>
-  <meta name="description" content="Declare each WebSocket message once and get routing, validation, broadcasts, AsyncAPI docs and typed clients. One protocol, implemented in Python, TypeScript and Go.">
+  <title>chanx: typed WebSockets in Python, TypeScript, Go and Rust</title>
+  <meta name="description" content="Declare each WebSocket message once and get routing, validation, broadcasts, AsyncAPI docs and typed clients. One protocol, implemented in Python, TypeScript, Go and Rust.">
   <meta name="theme-color" content="#1e3a8a">
-  <meta property="og:title" content="chanx: typed WebSockets in Python, TypeScript and Go">
-  <meta property="og:description" content="One WebSocket protocol, implemented in Python, TypeScript and Go, with typed clients generated from AsyncAPI.">
+  <meta property="og:title" content="chanx: typed WebSockets in Python, TypeScript, Go and Rust">
+  <meta property="og:description" content="One WebSocket protocol, implemented in Python, TypeScript, Go and Rust, with typed clients generated from AsyncAPI.">
   <meta property="og:url" content="https://chanx.dev/">
   <meta property="og:image" content="https://chanx.dev/assets/brand/social-card.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=5e1560c473">
+  <link rel="stylesheet" href="/styles.css?v=38720693aa">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -33,6 +33,7 @@
       <a href="https://python.chanx.dev/">Python</a>
       <a href="https://js.chanx.dev/">TypeScript</a>
       <a href="https://go.chanx.dev/">Go</a>
+      <a href="https://rs.chanx.dev/">Rust</a>
       <a href="https://kit.chanx.dev/">Kits</a>
       <a href="https://github.com/chanx-dev">GitHub</a>
     </nav>
@@ -41,7 +42,7 @@
   <main id="main">
     <section class="hero">
       <div class="hero-copy">
-        <h1>Typed WebSockets that speak the same protocol in Python, TypeScript and Go.</h1>
+        <h1>Typed WebSockets that speak the same protocol in Python, TypeScript, Go and Rust.</h1>
         <p class="lede">
           Declare each message once, and chanx routes it to a typed handler, validates it,
           broadcasts it to groups and documents it as AsyncAPI, then generates typed clients
@@ -52,10 +53,11 @@
           <li><a class="start py" href="https://python.chanx.dev/en/latest/quick-start.html">Start in Python</a></li>
           <li><a class="start ts" href="https://js.chanx.dev/">Start in TypeScript</a></li>
           <li><a class="start go" href="https://go.chanx.dev/introduction/quick-start">Start in Go</a></li>
+          <li><a class="start rs" href="https://rs.chanx.dev/introduction/quick-start">Start in Rust</a></li>
         </ul>
       </div>
 
-      <figure class="rail" aria-label="The same chat message declared in three languages, and the frame they all send">
+      <figure class="rail" aria-label="The same chat message declared in four languages, and the frame they all send">
         <ol>
           <li class="stop py">
             <span class="where">chanx, Python</span>
@@ -76,6 +78,14 @@
 	Payload <span class="t">ChatPayload</span> <span class="s">`json:"payload"`</span>
 }</code></pre>
           </li>
+          <li class="stop rs">
+            <span class="where">chanx-rs, Rust</span>
+<pre tabindex="0" aria-label="chanx-rs, Rust"><code>#[derive(<span class="t">Message</span>)]
+#[message(action = <span class="s">"chat"</span>)]
+<span class="k">struct</span> <span class="t">ChatMessage</span> {
+    payload: <span class="t">ChatPayload</span>,
+}</code></pre>
+          </li>
           <li class="stop wire">
             <span class="where">On the wire, from any of them</span>
 <pre><code>{<span class="s">"action"</span>: <span class="s">"chat"</span>, <span class="s">"payload"</span>: {<span class="s">"text"</span>: <span class="s">"hi"</span>}}</code></pre>
@@ -84,11 +94,12 @@
         <span class="packet py" aria-hidden="true"></span>
         <span class="packet ts" aria-hidden="true"></span>
         <span class="packet go" aria-hidden="true"></span>
+        <span class="packet rs" aria-hidden="true"></span>
       </figure>
     </section>
 
     <section class="projects" aria-labelledby="projects-title">
-      <h2 id="projects-title">Four projects, one protocol</h2>
+      <h2 id="projects-title">Five projects, one protocol</h2>
       <p class="section-lede">Use one, or mix them across your stack. Each has its own docs.</p>
 
       <ul class="project-list">
@@ -130,8 +141,22 @@
             <p>Servers on net/http, chi, gin, echo and Fiber, in-memory tests with no ports, and a Go client generator.</p>
           </div>
           <div class="get">
-            <button class="cmd" type="button" data-copy="go get go.chanx.dev"><code>go get go.chanx.dev</code><span class="copied" aria-live="polite"></span></button>
+            <button class="cmd" type="button" data-copy="go get go.chanx.dev/v2"><code>go get go.chanx.dev/v2</code><span class="copied" aria-live="polite"></span></button>
             <p class="note">Go 1.25 or later.</p>
+          </div>
+        </li>
+        <li class="project rs">
+          <picture class="mark">
+            <source media="(prefers-color-scheme: dark)" srcset="/assets/brand/chanx-rs-symbol-dark.svg">
+            <img src="/assets/brand/chanx-rs-symbol.svg" alt="" width="44" height="44">
+          </picture>
+          <div class="about">
+            <h3><a href="https://rs.chanx.dev/">chanx-rs</a> <span class="lang">for Rust</span></h3>
+            <p>Servers on axum, actix-web, warp, poem, salvo, Rocket and hyper, in-memory tests with no ports, and a Rust client generator.</p>
+          </div>
+          <div class="get">
+            <button class="cmd" type="button" data-copy="cargo add chanx chanx-axum"><code>cargo add chanx chanx-axum</code><span class="copied" aria-live="polite"></span></button>
+            <p class="note">Rust 1.88 or later.</p>
           </div>
         </li>
         <li class="project kit">
@@ -145,7 +170,7 @@
           </div>
           <div class="get">
             <button class="cmd" type="button" data-copy="uvx copit add @chanx-kit/notification"><code>uvx copit add @chanx-kit/notification</code><span class="copied" aria-live="polite"></span></button>
-            <p class="note">Works on Django and FastAPI.</p>
+            <p class="note">Kits for Python, Node and Go servers.</p>
           </div>
         </li>
       </ul>
@@ -164,6 +189,7 @@
           <li class="end py"><span class="end-name">Python server</span><span class="end-sub">Django, FastAPI</span></li>
           <li class="end ts"><span class="end-name">TypeScript server</span><span class="end-sub">Node, Bun, Deno</span></li>
           <li class="end go"><span class="end-name">Go server</span><span class="end-sub">net/http, gin, echo, Fiber</span></li>
+          <li class="end rs"><span class="end-name">Rust server</span><span class="end-sub">axum, actix-web, warp</span></li>
         </ul>
 
         <div class="doc">
@@ -177,13 +203,14 @@
             <code>npx @chanx-js/codegen</code>
           </li>
           <li class="end py"><span class="end-label"><span class="end-name">Python client</span><span class="end-sub">scripts, services, tests</span></span><code>chanx generate-client</code></li>
-          <li class="end go"><span class="end-label"><span class="end-name">Go client</span><span class="end-sub">CLIs, bots, load tests</span></span><code>go run go.chanx.dev/cmd/chanx-codegen@latest</code></li>
+          <li class="end go"><span class="end-label"><span class="end-name">Go client</span><span class="end-sub">CLIs, bots, load tests</span></span><code>go run go.chanx.dev/v2/cmd/chanx-codegen@latest</code></li>
+          <li class="end rs"><span class="end-label"><span class="end-name">Rust client</span><span class="end-sub">services, CLIs, bots</span></span><code>cargo install chanx-codegen</code></li>
         </ul>
       </div>
 
       <p class="also">
-        Servers can mix too: Node and Python servers can share one Redis channel layer, so a
-        broadcast from either reaches the clients of both.
+        Servers can mix too: Python, Node, Go and Rust servers can share one Redis channel layer,
+        so a broadcast from any of them reaches the clients of all.
       </p>
     </section>
 
@@ -205,7 +232,7 @@
       <p>
         The protocol is small: JSON text frames with an <code>action</code> and a
         <code>payload</code>, plus request ids, topics and a single error shape. The spec
-        lists every frame, so a new implementation can be checked against the three above.
+        lists every frame, so a new implementation can be checked against the four above.
       </p>
       <p><a class="plain" href="https://python.chanx.dev/en/latest/protocol.html">Read the protocol spec</a></p>
     </section>
@@ -215,6 +242,6 @@
     <p>All chanx projects are open source. Code, issues and discussions are on <a href="https://github.com/chanx-dev">GitHub</a>.</p>
   </footer>
 
-  <script src="/main.js?v=3d3cb8bad5" defer></script>
+  <script src="/main.js?v=6db5b431b4" defer></script>
 </body>
 </html>

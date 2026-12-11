@@ -75,7 +75,7 @@ if (rail && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       .catch(() => {}); // cancelled by the next language
   }
 
-  for (const lang of ["py", "ts", "go"]) {
+  for (const lang of ["py", "ts", "go", "rs"]) {
     const stop = rail.querySelector(`.stop.${lang}`);
     stop.addEventListener("pointerenter", (event) => {
       if (event.pointerType === "mouse") send(lang);
@@ -110,7 +110,7 @@ if (flow) {
       let path = wires.get(end);
       if (!path) {
         path = document.createElementNS(NS, "path");
-        path.classList.add(["py", "ts", "go"].find((lang) => end.classList.contains(lang)));
+        path.classList.add(["py", "ts", "go", "rs"].find((lang) => end.classList.contains(lang)));
         svg.append(path);
         wires.set(end, path);
       }

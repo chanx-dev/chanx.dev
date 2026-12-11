@@ -9,6 +9,7 @@
   --py: #0b9ad8;
   --ts: #b88300;
   --go: #00837e;
+  --rs: #b7410e;
   --kit: #16a34a;
   --focus: #0b9ad8;
   --sans: "Schibsted Grotesk", system-ui, sans-serif;
@@ -27,6 +28,7 @@
     --string: #7fd8d3;
     --ts: #f7df1e;
     --go: #00a29c;
+    --rs: #ff7a2f;
     --kit: #22c55e;
     --focus: #7fd8ff;
     color-scheme: dark;
@@ -196,9 +198,10 @@ h1 {
 .py { --dot: var(--py); }
 .ts { --dot: var(--ts); }
 .go { --dot: var(--go); }
+.rs { --dot: var(--rs); }
 .kit { --dot: var(--kit); }
 
-/* The rail: one message in three languages, flowing to one frame */
+/* The rail: one message in four languages, flowing to one frame */
 
 .rail {
   position: relative;
@@ -236,7 +239,7 @@ h1 {
   background: var(--line);
 }
 
-.stop.go::after {
+.stop.rs::after {
   bottom: -41px;
 }
 
@@ -511,12 +514,12 @@ h2 {
   padding-left: 24px;
 }
 
-/* Clients: TypeScript leads (most people want a typed frontend), Python and Go follow
+/* Clients: TypeScript leads (most people want a typed frontend), Python, Go and Rust follow
    as compact rows. Row heights are fixed so the bracket can meet each row's centre. */
 .clients {
   --main: 104px;
   --minor: 48px;
-  grid-template-rows: var(--main) var(--minor) var(--minor);
+  grid-template-rows: var(--main) repeat(3, var(--minor));
   grid-auto-rows: unset;
 }
 
@@ -580,7 +583,7 @@ h2 {
   color: var(--ink);
 }
 
-/* Python and Go: one line each, quieter. */
+/* Python, Go and Rust: one line each, quieter. */
 .clients .end:not(.main) {
   grid-template-areas: "label code dot";
   grid-template-columns: auto minmax(0, 1fr) auto;
