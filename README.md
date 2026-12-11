@@ -19,3 +19,5 @@ GitHub Pages serves `main` as is; `CNAME` holds the domain. After changing a sty
 
 The demo videos in `assets/demo` and the brand files in `assets/brand` are copies from the
 project repositories. Update them there first.
+
+`brand/` holds the scripts that draw the logos, and the reasoning behind the design.

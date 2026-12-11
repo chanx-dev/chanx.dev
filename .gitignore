@@ -1,0 +1,18 @@
+# Logo drafts and generated files
+brand/archive/
+brand/dist/
+
+# Python
+__pycache__/
+
+# Claude skills, prompts and local notes
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+notes/
+improve.md
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
