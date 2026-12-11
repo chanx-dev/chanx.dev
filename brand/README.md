@@ -17,7 +17,7 @@ The logo is the word **chanx**, with **cx** as the short form. The letters are d
 | chanx-js | `#B88300` amber | `#F7DF1E` yellow | JavaScript yellow; amber because yellow vanishes on white |
 | chanx-kit | `#16A34A` green | `#22C55E` light green | |
 | chanx-go | `#00837E` aqua | `#00A29C` light aqua | Go's brand aqua, darkened on light |
-| chanx-rs | not designed yet | | |
+| chanx-rs | `#B7410E` rust | `#FF7A2F` light rust | Rust's orange, darkened on light |
 
 Navy is `#1E3A8A`.
 
@@ -36,7 +36,7 @@ Needs only Python 3:
 
 ```sh
 cd brand
-python3 chanx.py      # also chanx_js.py, chanx_kit.py, chanx_go.py
+python3 chanx.py      # also chanx_js.py, chanx_kit.py, chanx_go.py, chanx_rs.py
 ```
 
 SVGs land in `dist/<project>/`. PNG and ICO files are exported from them by hand, and

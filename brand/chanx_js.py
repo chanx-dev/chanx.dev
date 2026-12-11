@@ -24,24 +24,9 @@ def spline_band(centre, h):
     return [body] + caps
 
 
-def js_geometry():
-    """Base chanx geometry plus '-js' drawn in the same monoline style."""
-    lines, arcs, rings, dots, W = b.geometry(True)
-    splines = []
+def s_spline(x):
+    """The s, starting at x: its centre line and its right edge. chanx-rs shares it."""
     h = b.SW / 2
-    x = W - 6 - h + b.G * 0.9
-    # hyphen
-    hy = b.XH * 0.36
-    lines.append(((x + h, b.MY + 6), (x + h + hy, b.MY + 6)))
-    x += hy + b.SW + b.G * 0.9
-    # j: stem from the x-line into a descender hook, tittle above
-    jx = x + 26
-    desc = b.BASE + 34
-    rj = 22
-    lines.append(((jx, b.XL + h), (jx, desc)))
-    arcs.append((jx - rj, desc, rj, 0, 150, True))
-    js_dots = [(jx, b.XL - 30)]
-    x = jx + h + b.G
     # s: an upper and a lower oval arc joined by a curve that matches both tangents, so the
     # middle flows through the turn instead of flipping at a point. The upper bowl is a little
     # smaller (the optical correction against a top-heavy s); the ends reach the outer edges.
@@ -67,9 +52,30 @@ def js_geometry():
         t = i / 16; u = 1 - t
         centre.append(tuple(u ** 3 * p0[j] + 3 * u * u * t * c1[j] + 3 * u * t * t * c2[j] + t ** 3 * p3[j] for j in (0, 1)))
     centre += lower
-    splines.append(centre)
-    rx = rxb
-    W = sx + rx + h + 6
+    return centre, sx + rxb + h
+
+
+def js_geometry():
+    """Base chanx geometry plus '-js' drawn in the same monoline style."""
+    lines, arcs, rings, dots, W = b.geometry(True)
+    splines = []
+    h = b.SW / 2
+    x = W - 6 - h + b.G * 0.9
+    # hyphen
+    hy = b.XH * 0.36
+    lines.append(((x + h, b.MY + 6), (x + h + hy, b.MY + 6)))
+    x += hy + b.SW + b.G * 0.9
+    # j: stem from the x-line into a descender hook, tittle above
+    jx = x + 26
+    desc = b.BASE + 34
+    rj = 22
+    lines.append(((jx, b.XL + h), (jx, desc)))
+    arcs.append((jx - rj, desc, rj, 0, 150, True))
+    js_dots = [(jx, b.XL - 30)]
+    x = jx + h + b.G
+    s_curve, right = s_spline(x)
+    splines.append(s_curve)
+    W = right + 6
     return lines, arcs, rings, dots, js_dots, W, desc + rj + h + 6, splines
 
 
