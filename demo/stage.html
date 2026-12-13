@@ -1,0 +1,146 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>chanx demo stage</title>
+<style>
+  html, body { margin: 0; width: 1600px; height: 700px; overflow: hidden; background: #1e1e1e; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  #bar {
+    height: 51px; box-sizing: border-box; display: flex; align-items: center; padding-left: 20px;
+    background: #161b22; border-bottom: 1px solid #30363d;
+  }
+  .dots { display: flex; gap: 11px; margin-right: 26px; }
+  .dots i { width: 14px; height: 14px; border-radius: 50%; background: #31363e; }
+  #file { color: #e6edf3; font-size: 17px; margin-right: 12px; }
+  #caption { color: #8b949e; font-size: 17px; }
+  .pane { position: absolute; top: 51px; left: 0; width: 1600px; height: 649px; display: none; }
+  .pane.on { display: block; }
+  #docs { background: #fff; overflow: hidden; }
+  /* The docs page is laid out at 800px and shown at twice the size, as in the other demos. */
+  #docs iframe { width: 800px; height: 325px; border: 0; transform: scale(2); transform-origin: 0 0; }
+  #term {
+    background: #0d1117; color: #e6edf3; font: 24px/1.55 Menlo, monospace;
+    padding: 26px 32px; box-sizing: border-box; white-space: pre-wrap; word-break: break-all;
+  }
+  #term .prompt { color: #3fb950; }
+  #term .out { color: #79c0ff; }
+  #term .cursor { background: #c9d1d9; }
+</style>
+</head>
+<body>
+<div id="bar"><span class="dots"><i></i><i></i><i></i></span><span id="file"></span><span id="caption"></span></div>
+<div id="editor" class="pane"></div>
+<div id="docs" class="pane"><iframe></iframe></div>
+<div id="term" class="pane"></div>
+<script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js"></script>
+<script>
+require.config({ paths: { vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs' } });
+window.stageReady = new Promise((resolve) => require(['vs/editor/editor.main'], () => {
+  const editor = monaco.editor.create(document.getElementById('editor'), {
+    theme: 'vs-dark',
+    fontFamily: 'Menlo, monospace',
+    fontSize: 18,
+    lineHeight: 26,
+    padding: { top: 14 },
+    minimap: { enabled: false },
+    scrollbar: { vertical: 'hidden', horizontal: 'hidden' },
+    overviewRulerLanes: 0,
+    hideCursorInOverviewRuler: true,
+    glyphMargin: false,
+    folding: false,
+    lineNumbersMinChars: 3,
+    lineDecorationsWidth: 24,
+    renderLineHighlight: 'none',
+    cursorBlinking: 'solid',
+    cursorSmoothCaretAnimation: 'off',
+    smoothScrolling: false,
+    scrollBeyondLastLine: false,
+    autoClosingBrackets: 'never',
+    autoClosingQuotes: 'never',
+    autoIndent: 'none',
+    quickSuggestions: false,
+    suggestOnTriggerCharacters: false,
+    parameterHints: { enabled: false },
+    wordBasedSuggestions: 'off',
+    occurrencesHighlight: 'off',
+    selectionHighlight: false,
+    bracketPairColorization: { enabled: true },
+    guides: { indentation: true },
+    matchBrackets: 'always',
+    hover: { delay: 0 },
+    automaticLayout: false,
+  });
+  const panes = ['editor', 'docs', 'term'];
+  const painted = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+  window.stage = {
+    editor,
+    painted,
+    show(pane, file, caption) {
+      for (const p of panes) document.getElementById(p).classList.toggle('on', p === pane);
+      document.getElementById('file').textContent = file;
+      document.getElementById('caption').textContent = caption;
+      if (pane === 'editor') editor.layout({ width: 1600, height: 649 });
+    },
+    // Resolves once the code is coloured: a language's tokenizer loads after the model.
+    async setCode(text, language) {
+      const old = editor.getModel();
+      editor.setModel(monaco.editor.createModel(text, language));
+      old?.dispose();
+      editor.setScrollTop(0);
+      for (let i = 0; i < 100 && !document.querySelector('#editor .view-line span[class*="mtk"]:not(.mtk1)'); i++) {
+        await new Promise((r) => setTimeout(r, 50));
+      }
+    },
+    // Scrolls down to the next whole line, so the top line is never cut in half.
+    snap() {
+      const top = 14, h = 26, st = editor.getScrollTop();
+      if (st > top) editor.setScrollTop(top + Math.ceil((st - top) / h) * h);
+    },
+    cursor(fromEnd, column) {
+      const lines = editor.getModel().getLineCount();
+      editor.setPosition(new monaco.Position(lines + fromEnd, column));
+      editor.focus();
+      editor.revealPosition(editor.getPosition());
+      this.snap();
+    },
+    type(ch) {
+      editor.trigger('keyboard', 'type', { text: ch });
+      editor.revealPosition(editor.getPosition());
+      this.snap();
+    },
+    select(text) {
+      const model = editor.getModel();
+      const at = model.getValue().lastIndexOf(text);
+      const a = model.getPositionAt(at), b = model.getPositionAt(at + text.length);
+      editor.setSelection(new monaco.Selection(a.lineNumber, a.column, b.lineNumber, b.column));
+    },
+    // A compiler diagnostic on `text`, shown as the editor shows a language server's.
+    mark(text, message, source, code) {
+      const model = editor.getModel();
+      const at = model.getValue().lastIndexOf(text);
+      const a = model.getPositionAt(at), b = model.getPositionAt(at + text.length);
+      monaco.editor.setModelMarkers(model, 'demo', [{
+        severity: monaco.MarkerSeverity.Error, message, source, code,
+        startLineNumber: a.lineNumber, startColumn: a.column, endLineNumber: b.lineNumber, endColumn: b.column,
+      }]);
+      editor.setPosition(new monaco.Position(a.lineNumber, a.column + 1));
+    },
+    hover() { editor.trigger('demo', 'editor.action.showHover', {}); },
+    clearMarks() {
+      monaco.editor.setModelMarkers(editor.getModel(), 'demo', []);
+      editor.trigger('demo', 'editor.action.hideHover', {});
+    },
+    term: {
+      el: document.getElementById('term'),
+      reset() { this.el.innerHTML = ''; },
+      line(html) { this.el.insertAdjacentHTML('beforeend', html + '\n'); },
+      set(html) { this.el.innerHTML = html; },
+    },
+  };
+  resolve();
+}));
+</script>
+</body>
+</html>
