@@ -731,6 +731,35 @@ h2 {
   font-weight: 600;
 }
 
+.table-wrap {
+  margin-top: 24px;
+  max-width: 62ch;
+  overflow-x: auto;
+}
+
+.spec table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95em;
+}
+
+.spec th,
+.spec td {
+  padding: 10px 16px 10px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.spec th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.spec td:last-child {
+  white-space: nowrap;
+}
+
 /* Footer */
 
 .foot {

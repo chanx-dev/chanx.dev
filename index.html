@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
-  <link rel="stylesheet" href="/styles.css?v=38720693aa">
+  <link rel="stylesheet" href="/styles.css?v=ba9eadece6">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -141,7 +141,7 @@
             <p>Servers on net/http, chi, gin, echo and Fiber, in-memory tests with no ports, and a Go client generator.</p>
           </div>
           <div class="get">
-            <button class="cmd" type="button" data-copy="go get go.chanx.dev/v2"><code>go get go.chanx.dev/v2</code><span class="copied" aria-live="polite"></span></button>
+            <button class="cmd" type="button" data-copy="go get go.chanx.dev/v201"><code>go get go.chanx.dev/v201</code><span class="copied" aria-live="polite"></span></button>
             <p class="note">Go 1.25 or later.</p>
           </div>
         </li>
@@ -203,7 +203,7 @@
             <code>npx @chanx-js/codegen</code>
           </li>
           <li class="end py"><span class="end-label"><span class="end-name">Python client</span><span class="end-sub">scripts, services, tests</span></span><code>chanx generate-client</code></li>
-          <li class="end go"><span class="end-label"><span class="end-name">Go client</span><span class="end-sub">CLIs, bots, load tests</span></span><code>go run go.chanx.dev/v2/cmd/chanx-codegen@latest</code></li>
+          <li class="end go"><span class="end-label"><span class="end-name">Go client</span><span class="end-sub">CLIs, bots, load tests</span></span><code>go run go.chanx.dev/v201/cmd/chanx-codegen@latest</code></li>
           <li class="end rs"><span class="end-label"><span class="end-name">Rust client</span><span class="end-sub">services, CLIs, bots</span></span><code>cargo install chanx-codegen</code></li>
         </ul>
       </div>
@@ -226,6 +226,50 @@
       <div id="demo-panel" role="tabpanel" aria-labelledby="tab-python">
         <video id="demo-video" src="/assets/demo/python.mp4" poster="/assets/demo/python.jpg" width="1600" height="700" controls muted playsinline preload="none"></video>
       </div>
+    </section>
+
+    <section class="spec" id="versions" aria-labelledby="versions-title">
+      <h2 id="versions-title">One contract number in every version</h2>
+      <p>
+        The major version of every chanx package is <code>contract × 100 + api</code>:
+        <code>201.4.2</code> is contract 2, API 1, and <code>301.0.0</code> will be
+        contract 3. Divide the major by 100: the quotient is the contract, the remainder
+        the API.
+      </p>
+      <p>
+        The <strong>contract</strong> is the wire protocol, and the same number in Python,
+        TypeScript, Go and Rust. Packages with the same contract work together, as client
+        and server or as servers on one Redis layer. The <strong>API</strong> number counts
+        one package's own breaking changes, from 1 to 99, so it differs between packages:
+        chanx 203 and chanx-go 201 both speak contract 2.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Change</th><th scope="col">From 201.4.2</th></tr></thead>
+          <tbody>
+            <tr><td>A fix</td><td><code>201.4.3</code></td></tr>
+            <tr><td>A feature, or a protocol addition older peers ignore</td><td><code>201.5.0</code></td></tr>
+            <tr><td>A breaking change to one package's API</td><td><code>202.0.0</code>, that package only</td></tr>
+            <tr><td>A protocol change older peers cannot work with</td><td><code>301.0.0</code>, every package</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        A breaking change always moves the major, so version ranges behave as usual. Stay on
+        one API: <code>chanx&gt;=201,&lt;202</code> in Python, <code>^201.0.0</code> on npm,
+        <code>"201"</code> in Cargo, <code>go.chanx.dev/v201</code> in Go.
+      </p>
+      <p>
+        A new contract is released by all four implementations together. Each publishes a
+        release candidate, the shared
+        <a href="https://github.com/chanx-dev/chanx-interop">interop suite</a> must pass for
+        all of them, and then every package moves to API 1 of the new contract.
+      </p>
+      <p>
+        Versions below 100 are from before this scheme, and their major is the contract:
+        <code>2.15.1</code> is contract 2. <code>201.0.0</code> is the last 2.x release of
+        each package under its new number, with no code changes.
+      </p>
     </section>
 
     <section class="spec" aria-labelledby="spec-title">
